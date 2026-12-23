@@ -1,0 +1,401 @@
+SGLang 엔진 옵션: {'model_path': '/home/grandmasteryoda/junyoung/results/1221_servkv_ver04_RTXPRO5000/model', 'load_format': 'dummy', 'skip_tokenizer_init': True, 'attention_backend': 'triton', 'disable_cuda_graph': True, 'chunked_prefill_size': -1, 'random_seed': 0, 'log_level': 'warning', 'context_length': 10529, 'mem_fraction_static': 0.85}
+[2026-12-21 21:36:20] No HuggingFace chat template found
+/home/grandmasteryoda/junyoung/infinity/venv_sglang/lib/python3.12/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+[Loading tokenizer and text encoder]
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  24%|██▎       | 52/219 [00:00<00:00, 511.27it/s]Loading weights:  48%|████▊     | 106/219 [00:00<00:00, 520.19it/s]Loading weights:  73%|███████▎  | 160/219 [00:00<00:00, 518.37it/s]Loading weights:  98%|█████████▊| 214/219 [00:00<00:00, 519.35it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 430.73it/s]
+[transformers] [1mT5EncoderModel LOAD REPORT[0m from: weights/flan-t5-xl-official
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/home/grandmasteryoda/junyoung/infinity/Infinity/tools/run_infinity.py:179: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=True, dtype=torch.bfloat16, cache_enabled=True), torch.no_grad():
+[Loading Infinity]
+self.codebook_dim: 56, self.add_lvl_embeding_only_first_block: 1,             self.use_bit_label: 1, self.rope2d_each_sa_layer: 1, self.rope2d_normalized_by_hw: 2
+self.num_blocks_in_a_chunk=5, depth=40, block_chunks=8
+
+[constructor]  ==== customized_flash_attn=False (using_flash=0/40), fused_mlp=False (fused_mlp=0/40) ==== 
+    [Infinity config ] embed_dim=3584, num_heads=28, depth=40, mlp_ratio=4, swiglu=False num_blocks_in_a_chunk=5
+    [drop ratios] drop_rate=0.0, drop_path_rate=0.1 (tensor([0.0000, 0.0026, 0.0051, 0.0077, 0.0103, 0.0128, 0.0154, 0.0179, 0.0205,
+        0.0231, 0.0256, 0.0282, 0.0308, 0.0333, 0.0359, 0.0385, 0.0410, 0.0436,
+        0.0462, 0.0487, 0.0513, 0.0538, 0.0564, 0.0590, 0.0615, 0.0641, 0.0667,
+        0.0692, 0.0718, 0.0744, 0.0769, 0.0795, 0.0821, 0.0846, 0.0872, 0.0897,
+        0.0923, 0.0949, 0.0974, 0.1000]))
+
+[you selected Infinity with model_kwargs={'depth': 40, 'embed_dim': 3584, 'num_heads': 28, 'drop_path_rate': 0.1, 'mlp_ratio': 4, 'block_chunks': 8}] model size: 8.38B, bf16=1
+[Load Infinity weights]
+[infsglkv] attention backend=TritonAttnBackend, allow_bidirectional_attention_in_extend=True
+warm-up 1 image: 7.04 s
+[SGLang-KV] N=1 rep=0: 0.2100 img/s (4.76 s), requests=26, 다시 계산한 앞 scale token=0
+[SGLang-KV] N=1 rep=1: 0.2096 img/s (4.77 s), requests=26, 다시 계산한 앞 scale token=0
+[SGLang-KV] N=1 rep=2: 0.2116 img/s (4.73 s), requests=26, 다시 계산한 앞 scale token=0
+[SGLang-KV] N=2 rep=0: 0.2141 img/s (9.34 s), requests=52, 다시 계산한 앞 scale token=0
+[SGLang-KV] N=2 rep=1: 0.2152 img/s (9.29 s), requests=52, 다시 계산한 앞 scale token=0
+[SGLang-KV] N=2 rep=2: 0.2148 img/s (9.31 s), requests=52, 다시 계산한 앞 scale token=0
+[SGLang-KV] N=4 rep=0: 0.1324 img/s (30.22 s), requests=104, 다시 계산한 앞 scale token=59112
+[SGLang-KV] N=4 rep=1: 0.1328 img/s (30.12 s), requests=104, 다시 계산한 앞 scale token=59112
+[SGLang-KV] N=4 rep=2: 0.1327 img/s (30.14 s), requests=104, 다시 계산한 앞 scale token=59112
+  [진행 60 s] tp 이미지 4/8 끝, 요청 201, 다시 계산한 앞 scale token 145632
+[SGLang-KV] N=8 rep=0: 0.1088 img/s (73.53 s), requests=208, 다시 계산한 앞 scale token=190607
+  [진행 60 s] tp 이미지 4/8 끝, 요청 201, 다시 계산한 앞 scale token 146864
+[SGLang-KV] N=8 rep=1: 0.1086 img/s (73.66 s), requests=208, 다시 계산한 앞 scale token=191839
+  [진행 60 s] tp 이미지 4/8 끝, 요청 200, 다시 계산한 앞 scale token 145746
+[SGLang-KV] N=8 rep=2: 0.1075 img/s (74.41 s), requests=208, 다시 계산한 앞 scale token=197146
+  [진행 60 s] tp 이미지 0/16 끝, 요청 359, 다시 계산한 앞 scale token 162028
+  [진행 120 s] tp 이미지 6/16 끝, 요청 397, 다시 계산한 앞 scale token 348578
+[SGLang-KV] N=16 rep=0: 0.0987 img/s (162.06 s), requests=416, 다시 계산한 앞 scale token=470653
+  [진행 60 s] tp 이미지 0/16 끝, 요청 359, 다시 계산한 앞 scale token 162028
+  [진행 120 s] tp 이미지 6/16 끝, 요청 397, 다시 계산한 앞 scale token 348578
+[SGLang-KV] N=16 rep=1: 0.0986 img/s (162.34 s), requests=416, 다시 계산한 앞 scale token=470653
+  [진행 60 s] tp 이미지 0/16 끝, 요청 359, 다시 계산한 앞 scale token 162028
+  [진행 120 s] tp 이미지 6/16 끝, 요청 397, 다시 계산한 앞 scale token 348578
+[SGLang-KV] N=16 rep=2: 0.0986 img/s (162.24 s), requests=416, 다시 계산한 앞 scale token=470653
+  [진행 60 s] tp 이미지 0/32 끝, 요청 640, 다시 계산한 앞 scale token 166093
+  [진행 120 s] tp 이미지 0/32 끝, 요청 715, 다시 계산한 앞 scale token 372768
+  [진행 180 s] tp 이미지 0/32 끝, 요청 763, 다시 계산한 앞 scale token 570576
+  [진행 240 s] tp 이미지 11/32 끝, 요청 790, 다시 계산한 앞 scale token 732531
+  [진행 300 s] tp 이미지 24/32 끝, 요청 816, 다시 계산한 앞 scale token 899581
+[SGLang-KV] N=32 rep=0: 0.0956 img/s (334.59 s), requests=832, 다시 계산한 앞 scale token=1002381
+  [진행 60 s] tp 이미지 0/32 끝, 요청 639, 다시 계산한 앞 scale token 169927
+  [진행 120 s] tp 이미지 0/32 끝, 요청 713, 다시 계산한 앞 scale token 369857
+  [진행 180 s] tp 이미지 0/32 끝, 요청 761, 다시 계산한 앞 scale token 567665
+  [진행 240 s] tp 이미지 11/32 끝, 요청 790, 다시 계산한 앞 scale token 737862
+  [진행 300 s] tp 이미지 23/32 끝, 요청 815, 다시 계산한 앞 scale token 898487
+[SGLang-KV] N=32 rep=1: 0.0953 img/s (335.75 s), requests=832, 다시 계산한 앞 scale token=1007712
+  [진행 60 s] tp 이미지 0/32 끝, 요청 639, 다시 계산한 앞 scale token 164596
+  [진행 120 s] tp 이미지 0/32 끝, 요청 715, 다시 계산한 앞 scale token 372768
+  [진행 180 s] tp 이미지 0/32 끝, 요청 761, 다시 계산한 앞 scale token 562334
+  [진행 240 s] tp 이미지 11/32 끝, 요청 790, 다시 계산한 앞 scale token 732531
+  [진행 300 s] tp 이미지 24/32 끝, 요청 816, 다시 계산한 앞 scale token 899581
+[SGLang-KV] N=32 rep=2: 0.0956 img/s (334.84 s), requests=832, 다시 계산한 앞 scale token=1002381
+  [진행 60 s] tp 이미지 0/64 끝, 요청 1112, 다시 계산한 앞 scale token 164166
+  [진행 120 s] tp 이미지 0/64 끝, 요청 1266, 다시 계산한 앞 scale token 371664
+  [진행 180 s] tp 이미지 0/64 끝, 요청 1354, 다시 계산한 앞 scale token 579176
+  [진행 240 s] tp 이미지 0/64 끝, 요청 1424, 다시 계산한 앞 scale token 781246
+  [진행 300 s] tp 이미지 0/64 끝, 요청 1470, 다시 계산한 앞 scale token 970812
+  [진행 360 s] tp 이미지 0/64 끝, 요청 1518, 다시 계산한 앞 scale token 1168620
+[rank0]:[W1221 22:14:49.021724165 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 22:14:59.474252952 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 22:15:04.206554180 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:15:08.916126406 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:15:18.382048251 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 22:15:22.091552461 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 22:15:27.848647280 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+  [진행 420 s] tp 이미지 8/64 끝, 요청 1552, 다시 계산한 앞 scale token 1345598
+[rank0]:[W1221 22:15:32.577605182 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 22:15:41.008649013 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:15:46.764108003 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:15:56.212149664 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 22:16:00.946972488 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 22:16:10.369061513 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 22:16:14.132119258 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 22:16:19.862156889 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:16:24.593977730 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+  [진행 480 s] tp 이미지 21/64 끝, 요청 1578, 다시 계산한 앞 scale token 1512648
+[rank0]:[W1221 22:16:29.326627702 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:16:33.058335153 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:16:38.792380597 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 22:16:43.506478883 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 22:16:48.259503129 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 22:16:52.970664549 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 22:16:57.725247453 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:17:07.179310974 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:17:16.615856709 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:17:21.369380949 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+  [진행 540 s] tp 이미지 33/64 끝, 요청 1603, 다시 계산한 앞 scale token 1673273
+[rank0]:[W1221 22:17:30.824911393 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+  [진행 600 s] tp 이미지 46/64 끝, 요청 1629, 다시 계산한 앞 scale token 1840323
+  [진행 660 s] tp 이미지 59/64 끝, 요청 1654, 다시 계산한 앞 scale token 2000948
+[SGLang-KV] N=64 rep=0: 0.0941 img/s (680.14 s), requests=1664, 다시 계산한 앞 scale token=2065198
+  [진행 60 s] tp 이미지 0/64 끝, 요청 1112, 다시 계산한 앞 scale token 164166
+  [진행 120 s] tp 이미지 0/64 끝, 요청 1266, 다시 계산한 앞 scale token 371664
+  [진행 180 s] tp 이미지 0/64 끝, 요청 1354, 다시 계산한 앞 scale token 579176
+  [진행 240 s] tp 이미지 0/64 끝, 요청 1424, 다시 계산한 앞 scale token 781246
+  [진행 300 s] tp 이미지 0/64 끝, 요청 1472, 다시 계산한 앞 scale token 979054
+  [진행 360 s] tp 이미지 0/64 끝, 요청 1520, 다시 계산한 앞 scale token 1176862
+[rank0]:[W1221 22:26:09.081295371 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 22:26:19.537434424 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:26:24.270513469 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:26:28.981729037 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:26:38.450087967 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:26:43.161295789 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 22:26:47.920554669 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+  [진행 420 s] tp 이미지 8/64 끝, 요청 1552, 다시 계산한 앞 scale token 1345598
+[rank0]:[W1221 22:26:52.654890850 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 22:27:01.093385759 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 22:27:06.852254482 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:27:16.306728857 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 22:27:20.042862983 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 22:27:30.466953223 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:27:35.229653509 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 22:27:39.960832497 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:27:44.694646827 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+  [진행 480 s] tp 이미지 21/64 끝, 요청 1578, 다시 계산한 앞 scale token 1512648
+[rank0]:[W1221 22:27:53.146247728 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 22:27:58.881015884 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 22:28:03.590962357 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 22:28:08.344041226 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:28:12.056415696 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 22:28:17.808067179 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 22:28:22.521341529 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 22:28:27.276078482 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:28:36.710460659 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 22:28:41.475386766 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:28:46.212927732 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+  [진행 540 s] tp 이미지 33/64 끝, 요청 1603, 다시 계산한 앞 scale token 1673273
+[rank0]:[W1221 22:28:55.668312599 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:29:00.408925027 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 22:29:04.149511009 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 22:29:14.606540178 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 22:29:19.349066441 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 22:29:23.084082620 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 22:29:33.542638549 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:29:38.289298384 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:29:42.002482045 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:29:47.761761544 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+  [진행 600 s] tp 이미지 46/64 끝, 요청 1629, 다시 계산한 앞 scale token 1840323
+[rank0]:[W1221 22:29:57.216706892 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 22:30:06.679264535 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+  [진행 660 s] tp 이미지 59/64 끝, 요청 1654, 다시 계산한 앞 scale token 2000948
+[SGLang-KV] N=64 rep=1: 0.0941 img/s (680.26 s), requests=1664, 다시 계산한 앞 scale token=2065198
+  [진행 60 s] tp 이미지 0/64 끝, 요청 1112, 다시 계산한 앞 scale token 164166
+  [진행 120 s] tp 이미지 0/64 끝, 요청 1266, 다시 계산한 앞 scale token 371664
+  [진행 180 s] tp 이미지 0/64 끝, 요청 1354, 다시 계산한 앞 scale token 579176
+  [진행 240 s] tp 이미지 0/64 끝, 요청 1424, 다시 계산한 앞 scale token 781246
+  [진행 300 s] tp 이미지 0/64 끝, 요청 1472, 다시 계산한 앞 scale token 979054
+  [진행 360 s] tp 이미지 0/64 끝, 요청 1520, 다시 계산한 앞 scale token 1176862
+[rank0]:[W1221 22:37:30.340612175 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 22:37:39.791772764 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 22:37:44.522948678 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 22:37:49.232944027 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:37:58.704119926 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 22:38:03.417219950 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 22:38:08.178976138 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+  [진행 420 s] tp 이미지 8/64 끝, 요청 1553, 다시 계산한 앞 scale token 1352023
+[rank0]:[W1221 22:38:12.914112283 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:38:22.361363914 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 22:38:26.124929414 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 22:38:36.588815475 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 22:38:41.331500495 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 22:38:50.770165781 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 22:38:55.541663692 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 22:39:00.279558625 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 22:39:04.019912279 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+  [진행 480 s] tp 이미지 21/64 끝, 요청 1578, 다시 계산한 앞 scale token 1512648
+[rank0]:[W1221 22:39:14.485302194 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:39:19.226741970 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 22:39:23.944890471 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 22:39:28.706966160 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:39:38.173138968 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 22:39:47.641248114 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 22:39:52.385259283 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 22:39:56.100999280 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:40:01.861041671 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 22:40:06.601159344 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+  [진행 540 s] tp 이미지 33/64 끝, 요청 1603, 다시 계산한 앞 scale token 1673273
+[rank0]:[W1221 22:40:11.339282020 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:40:25.527061052 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 22:40:34.996447612 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 22:40:39.740596204 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:40:49.202495506 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 22:40:53.939895786 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 22:41:03.379066927 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 22:41:07.141485697 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+  [진행 600 s] tp 이미지 46/64 끝, 요청 1629, 다시 계산한 앞 scale token 1840323
+[rank0]:[W1221 22:41:12.877829464 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:41:17.611706101 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:41:26.069477241 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 22:41:31.804866152 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 22:41:41.258446499 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:41:45.992183828 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 22:42:00.168021019 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 22:42:04.909123473 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+  [진행 660 s] tp 이미지 59/64 끝, 요청 1654, 다시 계산한 앞 scale token 2000948
+[rank0]:[W1221 22:42:09.639686929 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 22:42:14.375326897 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 22:42:23.826029477 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:42:28.562435560 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[SGLang-KV] N=64 rep=2: 0.0941 img/s (680.34 s), requests=1664, 다시 계산한 앞 scale token=2065198
+  [진행 60 s] tp 이미지 0/128 끝, 요청 1911, 다시 계산한 앞 scale token 146537
+  [진행 120 s] tp 이미지 0/128 끝, 요청 2208, 다시 계산한 앞 scale token 365274
+  [진행 180 s] tp 이미지 0/128 끝, 요청 2384, 다시 계산한 앞 scale token 573450
+  [진행 240 s] tp 이미지 0/128 끝, 요청 2522, 다시 계산한 앞 scale token 780036
+  [진행 300 s] tp 이미지 0/128 끝, 요청 2619, 다시 계산한 앞 scale token 985661
+  [진행 360 s] tp 이미지 0/128 끝, 요청 2700, 다시 계산한 앞 scale token 1189862
+  [진행 420 s] tp 이미지 0/128 끝, 요청 2781, 다시 계산한 앞 scale token 1394063
+  [진행 480 s] tp 이미지 0/128 끝, 요청 2843, 다시 계산한 앞 scale token 1593565
+  [진행 540 s] tp 이미지 0/128 끝, 요청 2891, 다시 계산한 앞 scale token 1791373
+  [진행 600 s] tp 이미지 0/128 끝, 요청 2939, 다시 계산한 앞 scale token 1989181
+  [진행 660 s] tp 이미지 0/128 끝, 요청 2987, 다시 계산한 앞 scale token 2186989
+  [진행 720 s] tp 이미지 0/128 끝, 요청 3033, 다시 계산한 앞 scale token 2376555
+[rank0]:[W1221 22:55:17.305864308 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 22:55:21.039090386 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 22:55:26.769925051 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+  [진행 780 s] tp 이미지 2/128 끝, 요청 3077, 다시 계산한 앞 scale token 2569399
+[rank0]:[W1221 22:55:31.498638684 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 22:55:36.209729039 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 22:55:40.942158659 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 22:55:45.694908310 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 22:55:50.405054391 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 22:55:55.167630326 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 22:55:59.899876110 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:56:09.339735391 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 22:56:13.102727534 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 22:56:18.838451763 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 22:56:23.574197895 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 22:56:28.308607652 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+  [진행 840 s] tp 이미지 15/128 끝, 요청 3103, 다시 계산한 앞 scale token 2736449
+[rank0]:[W1221 22:56:32.038766721 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:56:37.746756948 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:56:42.500846857 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:56:47.230670234 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 22:56:51.961010578 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 22:56:56.690549578 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 22:57:01.419605948 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:57:10.845269156 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 22:57:15.597560501 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:57:20.306691966 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 22:57:24.055480039 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+  [진행 900 s] tp 이미지 28/128 끝, 요청 3128, 다시 계산한 앞 scale token 2897074
+[rank0]:[W1221 22:57:29.762780270 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 22:57:34.513309551 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 22:57:39.246131738 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 22:57:43.951265302 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 22:57:48.699176433 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 22:57:53.428556318 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:57:58.157919808 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 22:58:07.598475308 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 22:58:12.328389965 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 22:58:16.056008957 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 22:58:21.783582549 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+  [진행 960 s] tp 이미지 40/128 끝, 요청 3153, 다시 계산한 앞 scale token 3057699
+  [진행 1020 s] tp 이미지 53/128 끝, 요청 3179, 다시 계산한 앞 scale token 3224749
+  [진행 1080 s] tp 이미지 66/128 끝, 요청 3204, 다시 계산한 앞 scale token 3385374
+  [진행 1140 s] tp 이미지 79/128 끝, 요청 3230, 다시 계산한 앞 scale token 3552424
+  [진행 1200 s] tp 이미지 91/128 끝, 요청 3255, 다시 계산한 앞 scale token 3713049
+  [진행 1260 s] tp 이미지 104/128 끝, 요청 3280, 다시 계산한 앞 scale token 3873674
+  [진행 1320 s] tp 이미지 117/128 끝, 요청 3306, 다시 계산한 앞 scale token 4040724
+[SGLang-KV] N=128 rep=0: 0.0935 img/s (1368.77 s), requests=3328, 다시 계산한 앞 scale token=4182074
+  [진행 60 s] tp 이미지 0/128 끝, 요청 1911, 다시 계산한 앞 scale token 146779
+  [진행 120 s] tp 이미지 0/128 끝, 요청 2208, 다시 계산한 앞 scale token 365516
+  [진행 180 s] tp 이미지 0/128 끝, 요청 2384, 다시 계산한 앞 scale token 573692
+  [진행 240 s] tp 이미지 0/128 끝, 요청 2522, 다시 계산한 앞 scale token 780278
+  [진행 300 s] tp 이미지 0/128 끝, 요청 2619, 다시 계산한 앞 scale token 985903
+  [진행 360 s] tp 이미지 0/128 끝, 요청 2700, 다시 계산한 앞 scale token 1190104
+  [진행 420 s] tp 이미지 0/128 끝, 요청 2781, 다시 계산한 앞 scale token 1394305
+  [진행 480 s] tp 이미지 0/128 끝, 요청 2843, 다시 계산한 앞 scale token 1593807
+  [진행 540 s] tp 이미지 0/128 끝, 요청 2889, 다시 계산한 앞 scale token 1783373
+  [진행 600 s] tp 이미지 0/128 끝, 요청 2937, 다시 계산한 앞 scale token 1981181
+  [진행 660 s] tp 이미지 0/128 끝, 요청 2985, 다시 계산한 앞 scale token 2178989
+  [진행 720 s] tp 이미지 0/128 끝, 요청 3033, 다시 계산한 앞 scale token 2376797
+[rank0]:[W1221 23:18:06.633640029 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 23:18:11.367792888 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 23:18:15.103604939 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+  [진행 780 s] tp 이미지 2/128 끝, 요청 3077, 다시 계산한 앞 scale token 2569641
+[rank0]:[W1221 23:18:20.834645305 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 23:18:25.547634031 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 23:18:30.282229257 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 23:18:34.036280562 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 23:18:39.747168993 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 23:18:44.509343258 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 23:18:49.241954891 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 23:18:58.687416742 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 23:19:03.453578554 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 23:19:08.190445541 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 23:19:12.927583716 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 23:19:17.664887761 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+  [진행 840 s] tp 이미지 15/128 끝, 요청 3102, 다시 계산한 앞 scale token 2730266
+[rank0]:[W1221 23:19:22.398662843 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 23:19:26.111449351 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 23:19:31.872203475 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 23:19:36.606305938 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 23:19:41.340025767 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 23:19:45.076864177 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 23:19:50.813348433 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 23:20:00.253513054 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 23:20:04.010309188 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 23:20:09.726591050 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 23:20:14.484326854 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+  [진행 900 s] tp 이미지 28/128 끝, 요청 3128, 다시 계산한 앞 scale token 2897316
+[rank0]:[W1221 23:20:19.198740861 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 23:20:23.953223458 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 23:20:28.689898106 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 23:20:33.400208968 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 23:20:37.154996121 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 23:20:42.889687446 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 23:20:47.625113622 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 23:20:56.079311678 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 23:21:01.816067896 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 23:21:06.551198414 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 23:21:11.285461842 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+  [진행 960 s] tp 이미지 40/128 끝, 요청 3153, 다시 계산한 앞 scale token 3057941
+  [진행 1020 s] tp 이미지 53/128 끝, 요청 3179, 다시 계산한 앞 scale token 3224991
+  [진행 1080 s] tp 이미지 66/128 끝, 요청 3204, 다시 계산한 앞 scale token 3385616
+  [진행 1140 s] tp 이미지 78/128 끝, 요청 3229, 다시 계산한 앞 scale token 3546241
+  [진행 1200 s] tp 이미지 91/128 끝, 요청 3255, 다시 계산한 앞 scale token 3713291
+  [진행 1260 s] tp 이미지 104/128 끝, 요청 3280, 다시 계산한 앞 scale token 3873916
+  [진행 1320 s] tp 이미지 117/128 끝, 요청 3306, 다시 계산한 앞 scale token 4040966
+[SGLang-KV] N=128 rep=1: 0.0935 img/s (1369.10 s), requests=3328, 다시 계산한 앞 scale token=4182316
+  [진행 60 s] tp 이미지 0/128 끝, 요청 1912, 다시 계산한 앞 scale token 146332
+  [진행 120 s] tp 이미지 0/128 끝, 요청 2208, 다시 계산한 앞 scale token 364548
+  [진행 180 s] tp 이미지 0/128 끝, 요청 2384, 다시 계산한 앞 scale token 572724
+  [진행 240 s] tp 이미지 0/128 끝, 요청 2522, 다시 계산한 앞 scale token 779310
+  [진행 300 s] tp 이미지 0/128 끝, 요청 2619, 다시 계산한 앞 scale token 984935
+  [진행 360 s] tp 이미지 0/128 끝, 요청 2700, 다시 계산한 앞 scale token 1189136
+  [진행 420 s] tp 이미지 0/128 끝, 요청 2781, 다시 계산한 앞 scale token 1393337
+  [진행 480 s] tp 이미지 0/128 끝, 요청 2841, 다시 계산한 앞 scale token 1584597
+  [진행 540 s] tp 이미지 0/128 끝, 요청 2889, 다시 계산한 앞 scale token 1782405
+  [진행 600 s] tp 이미지 0/128 끝, 요청 2937, 다시 계산한 앞 scale token 1980213
+  [진행 660 s] tp 이미지 0/128 끝, 요청 2985, 다시 계산한 앞 scale token 2178021
+  [진행 720 s] tp 이미지 0/128 끝, 요청 3033, 다시 계산한 앞 scale token 2375829
+[rank0]:[W1221 23:40:56.319802943 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 23:41:00.055604205 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 23:41:05.787639606 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+  [진행 780 s] tp 이미지 2/128 끝, 요청 3077, 다시 계산한 앞 scale token 2568673
+[rank0]:[W1221 23:41:10.516856804 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 23:41:15.228741244 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 23:41:19.963476993 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 23:41:24.719868616 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 23:41:29.435166286 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 23:41:34.199807665 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 23:41:38.935546905 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 23:41:48.378077247 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 23:41:52.144382679 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 23:41:57.881599053 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 23:42:02.618663160 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+[rank0]:[W1221 23:42:07.356798964 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7733248, total: 50817335296).
+  [진행 840 s] tp 이미지 15/128 끝, 요청 3102, 다시 계산한 앞 scale token 2729298
+[rank0]:[W1221 23:42:11.092627529 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 23:42:16.810250007 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 23:42:21.573063648 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 23:42:26.310711651 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+[rank0]:[W1221 23:42:30.047862882 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 23:42:35.787068447 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 23:42:40.524569885 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 23:42:49.967416604 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 23:42:54.728493713 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 23:42:59.445085651 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 23:43:04.204245616 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18219008, total: 50817335296).
+  [진행 900 s] tp 이미지 28/128 끝, 요청 3128, 다시 계산한 앞 scale token 2896348
+[rank0]:[W1221 23:43:08.920616158 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1441792, total: 50817335296).
+[rank0]:[W1221 23:43:13.678884785 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5636096, total: 50817335296).
+[rank0]:[W1221 23:43:18.422031487 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9830400, total: 50817335296).
+[rank0]:[W1221 23:43:22.138418091 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 11927552, total: 50817335296).
+[rank0]:[W1221 23:43:27.898489478 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 23:43:32.639215522 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+[rank0]:[W1221 23:43:37.379072758 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20316160, total: 50817335296).
+[rank0]:[W1221 23:43:46.841756011 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3538944, total: 50817335296).
+[rank0]:[W1221 23:43:51.578577258 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 23:43:56.315158859 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14024704, total: 50817335296).
+[rank0]:[W1221 23:44:00.050875121 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16121856, total: 50817335296).
+  [진행 960 s] tp 이미지 40/128 끝, 요청 3153, 다시 계산한 앞 scale token 3056973
+  [진행 1020 s] tp 이미지 53/128 끝, 요청 3178, 다시 계산한 앞 scale token 3217598
+  [진행 1080 s] tp 이미지 66/128 끝, 요청 3204, 다시 계산한 앞 scale token 3384648
+  [진행 1140 s] tp 이미지 78/128 끝, 요청 3229, 다시 계산한 앞 scale token 3545273
+  [진행 1200 s] tp 이미지 91/128 끝, 요청 3255, 다시 계산한 앞 scale token 3712323
+  [진행 1260 s] tp 이미지 104/128 끝, 요청 3280, 다시 계산한 앞 scale token 3872948
+  [진행 1320 s] tp 이미지 117/128 끝, 요청 3306, 다시 계산한 앞 scale token 4039998
+[SGLang-KV] N=128 rep=2: 0.0935 img/s (1369.70 s), requests=3328, 다시 계산한 앞 scale token=4181348

@@ -1,0 +1,3 @@
+python 3.12.3
+sglang 1.0.0
+torch 2.14.1+cu130 cuda 13.0
