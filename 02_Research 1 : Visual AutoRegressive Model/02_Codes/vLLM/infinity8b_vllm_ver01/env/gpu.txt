@@ -1,0 +1,3 @@
+name, memory.total [MiB], driver_version
+NVIDIA RTX PRO 5000 Blackwell, 48935 MiB, 620.73.04
+NVIDIA RTX PRO 5000 Blackwell, 48935 MiB, 620.73.04
